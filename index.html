@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#8fd8ff">
 <title>HONK BONK — Rubber Chicken Royale</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,6 +93,58 @@
   #cross{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
   #lock{position:absolute;left:0;right:0;margin:auto;width:fit-content;top:62%;pointer-events:auto;cursor:pointer;font-size:24px;background:var(--yellow);animation:wob 1.4s ease-in-out infinite}
   #toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);font-family:system-ui,sans-serif;font-weight:700;font-size:14px}
+
+  /* ---------- TOUCH / MOBILE ---------- */
+  html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation}
+  canvas{touch-action:none}
+  @media (max-width:440px){.logo{font-size:46px}#menu{padding:14px 16px 16px}}
+  @media (max-height:520px){#menu{top:16px;transform:none;max-height:calc(100% - 32px)}.logo{font-size:42px}.sub{display:none}}
+  .tonly{display:none!important}
+  body.touch .ctl.tonly{display:grid!important}
+  body.touch button.tonly,body.touch div.tonly{display:block!important}
+  body.touch .donly{display:none!important}
+  #tpad{position:absolute;inset:0;pointer-events:auto;touch-action:none}
+  #tctl{position:absolute;inset:0;pointer-events:none}
+  #jbase{position:absolute;left:calc(96px + env(safe-area-inset-left));top:calc(100% - 100px - env(safe-area-inset-bottom));width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;border:4px solid rgba(29,17,53,.55);background:rgba(255,255,255,.18);opacity:.55;transition:opacity .15s}
+  #jbase.on{opacity:1;transition:none}
+  #jbase::after{content:'MOVE';position:absolute;left:0;right:0;top:-24px;text-align:center;font-size:13px;color:#fff;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
+  #jbase.on::after{display:none}
+  #jknob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--yellow);border:4px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  .tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-size:13px;letter-spacing:.5px;color:#fff;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill;box-shadow:4px 4px 0 var(--ink);opacity:.92}
+  .tb span{font-size:28px;-webkit-text-stroke:0;margin-bottom:2px}
+  #hud .tb{font-size:13px;padding:0;border-radius:50%}
+  .tb:hover{transform:none}
+  .tb.down,.tb.down:hover{transform:translate(3px,3px) scale(.94);box-shadow:1px 1px 0 var(--ink)}
+  #tSlap{right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:104px;height:104px;background:var(--pink)}
+  #tSlap span{font-size:40px}
+  #tJump{right:calc(134px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:78px;height:78px;background:var(--blue)}
+  #tDash{right:calc(26px + env(safe-area-inset-right));bottom:calc(136px + env(safe-area-inset-bottom));width:72px;height:72px;background:#8bc34a}
+  #tHonk{right:calc(118px + env(safe-area-inset-right));bottom:calc(106px + env(safe-area-inset-bottom));width:52px;height:52px;background:var(--yellow)}
+  #tDance{right:calc(178px + env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom));width:48px;height:48px;background:#b07cff}
+  #tHonk span,#tDance span{font-size:22px;margin:0}
+  body.touch #help,body.touch #lock{display:none!important}
+  body.touch #roomHint{display:none}
+  body.touch #roomBox{left:calc(8px + env(safe-area-inset-left));top:8px;padding:6px 9px;max-width:54vw}
+  body.touch #roomLine{font-size:15px}
+  body.touch #roomLine b{font-size:18px}
+  body.touch #hud #roomBox button{font-size:12px;padding:4px 7px}
+  body.touch #scores{right:calc(8px + env(safe-area-inset-right));top:8px;min-width:0;padding:6px 9px}
+  body.touch #scores .pl{font-size:13px;gap:5px}
+  body.touch #scores .pl .dot{width:11px;height:11px}
+  body.touch #feed{top:104px;left:calc(8px + env(safe-area-inset-left))}
+  body.touch .fl{font-size:12px;padding:4px 8px}
+  body.touch .fl:nth-child(n+4){display:none}
+  body.touch #chaos{top:8px;min-width:0;padding:5px 10px;max-width:44vw}
+  body.touch #chaos .cn{font-size:19px}
+  body.touch #chaos .cd{font-size:11px}
+  body.touch #meter{bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%) scale(.72);transform-origin:50% 100%}
+  body.touch #toast{bottom:auto;top:40%}
+  @media (orientation:portrait){
+    body.touch #meter{bottom:calc(220px + env(safe-area-inset-bottom))}
+    body.touch #chaos{top:auto;bottom:calc(345px + env(safe-area-inset-bottom));max-width:80vw}
+    body.touch #scores{max-width:42vw}
+    body.touch #feed{top:150px}
+  }
 </style>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
@@ -117,7 +173,15 @@
 
   <details>
     <summary>HOW TO PLAY</summary>
-    <div class="ctl">
+    <div class="ctl tonly">
+      <span><kbd>Left thumb</kbd></span><span>Joystick: waddle</span>
+      <span><kbd>Drag right side</kbd></span><span>Look around</span>
+      <span><kbd>🐔</kbd></span><span>SLAP (hold to charge a MEGA slap, drag to aim)</span>
+      <span><kbd>⬆️</kbd></span><span>Jump (tap again in the air to flap)</span>
+      <span><kbd>💨</kbd></span><span>Fart dash</span>
+      <span><kbd>📯</kbd> <kbd>🕺</kbd></span><span>Honk / dance</span>
+    </div>
+    <div class="ctl donly">
       <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Waddle</span>
       <span><kbd>Mouse</kbd></span><span>Look around</span>
       <span><kbd>Click</kbd></span><span>Chicken SLAP (hold to charge a MEGA slap)</span>
@@ -132,12 +196,14 @@
 </div>
 
 <div id="hud" hidden>
+  <div id="tpad" class="tonly"></div>
   <div id="roomBox" class="card">
     <div id="roomLine">Opening room…</div>
     <div id="roomHint"></div>
     <div class="row">
       <button id="copyBtn" hidden>📋 Copy invite link</button>
       <span id="botBtns" class="row" hidden><button id="addBot">+ 🤖 Bot</button><button id="rmBot">− 🤖 Bot</button></span>
+      <button id="musBtn" class="tonly" title="Music">🎺</button><button id="voxBtn" class="tonly" title="Announcer">🗣️</button><button id="fsBtn" class="tonly" title="Fullscreen">⛶</button>
     </div>
   </div>
   <div id="scores" class="card"></div>
@@ -155,6 +221,14 @@
   </div>
   <div id="help" class="card"><kbd>WASD</kbd> move · <kbd>Click</kbd> slap (hold = MEGA) · <kbd>Space</kbd>×2 jump/flap · <kbd>Shift</kbd> fart dash · <kbd>E</kbd> honk · <kbd>Q</kbd> dance · <kbd>M</kbd> music · <kbd>V</kbd> voice</div>
   <button id="lock" hidden>🐔 Click to grab your chicken</button>
+  <div id="tctl" class="tonly">
+    <div id="jbase"><div id="jknob"></div></div>
+    <button id="tSlap" class="tb"><span>🐔</span>SLAP</button>
+    <button id="tJump" class="tb"><span>⬆️</span>JUMP</button>
+    <button id="tDash" class="tb"><span>💨</span>FART</button>
+    <button id="tHonk" class="tb"><span>📯</span></button>
+    <button id="tDance" class="tb"><span>🕺</span></button>
+  </div>
   <div id="toast" class="card" hidden></div>
 </div>
 
@@ -237,8 +311,9 @@ const DEATH_MSG = ['YOU GOT MILKED', 'SPLASH', 'SOGGY', 'SKILL ISSUE', 'THE MILK
 /* =====================================================================
    RENDERER / SCENE
    ===================================================================== */
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const MOBILE = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const renderer = new THREE.WebGLRenderer({ antialias: !MOBILE || devicePixelRatio < 2, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -255,7 +330,7 @@ scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff4e0, 2.2);
 sun.position.set(22, 42, 16);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 });
 sun.shadow.bias = -0.0008;
 scene.add(sun);
@@ -1173,7 +1248,7 @@ function applyHit(b, from, dx, dz, pw) {
   if (b.charging) { b.charging = false; if (b.isLocal) stopCharge(); }
   b.dance = false;
   if (from) { b.lastHitBy = from; b.lastHitT = nowS(); }
-  if (b.isLocal) shakeAmt = Math.max(shakeAmt, 0.15 + s * 0.01);
+  if (b.isLocal) { shakeAmt = Math.max(shakeAmt, 0.15 + s * 0.01); buzz(25 + Math.min(60, s * 2)); }
 }
 function fxHit(pos, pw, kind, victimId) {
   const words = kind === 'spat' ? ['THWONK!', 'SPATULA\'D', 'FLIPPED!', 'PANCAKE\'D'] :
@@ -1550,7 +1625,7 @@ function updateHUD(dt) {
     else box.hidden = true;
   }
   if (k2 && chaos) { const bar = $('#chaos .bar i'); if (bar) bar.style.width = clamp((chaos.end - serverNow()) / (chaos.end - chaos.start) * 100, 0, 100) + '%'; }
-  $('#lock').hidden = document.pointerLockElement === canvas || !inGame;
+  $('#lock').hidden = TOUCH_ON || document.pointerLockElement === canvas || !inGame;
 }
 
 /* =====================================================================
@@ -1570,15 +1645,18 @@ addEventListener('keydown', e => {
   if (e.code === 'Space') inp.jump = true;
   if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') inp.dash = true;
   if (e.code === 'KeyE') inp.honk = true;
-  if (e.code === 'KeyQ') { myBody.dance = !myBody.dance; if (myBody.dance) sfx.squeak(myBody.pos, 1.5, 0.4); }
-  if (e.code === 'KeyM') { musicOn = !musicOn; store.set('music', musicOn); if (musicBus) musicBus.gain.value = musicOn ? 0.15 : 0; toast(musicOn ? '🎺 Music on' : '🔇 Music off'); }
-  if (e.code === 'KeyV') { voiceOn = !voiceOn; store.set('voice', voiceOn); toast(voiceOn ? '🗣️ Announcer on' : '🤐 Announcer off'); if (!voiceOn && 'speechSynthesis' in window) speechSynthesis.cancel(); }
+  if (e.code === 'KeyQ') toggleDance();
+  if (e.code === 'KeyM') toggleMusic();
+  if (e.code === 'KeyV') toggleVoice();
   if (e.code === 'KeyH') $('#help').hidden = !$('#help').hidden;
 });
+function toggleDance() { if (!myBody) return; myBody.dance = !myBody.dance; if (myBody.dance) sfx.squeak(myBody.pos, 1.5, 0.4); }
+function toggleMusic() { musicOn = !musicOn; store.set('music', musicOn); if (musicBus) musicBus.gain.value = musicOn ? 0.15 : 0; toast(musicOn ? '🎺 Music on' : '🔇 Music off'); }
+function toggleVoice() { voiceOn = !voiceOn; store.set('voice', voiceOn); toast(voiceOn ? '🗣️ Announcer on' : '🤐 Announcer off'); if (!voiceOn && 'speechSynthesis' in window) speechSynthesis.cancel(); }
 addEventListener('keyup', e => { keys[e.code] = false; });
-addEventListener('blur', () => { for (const k in keys) keys[k] = false; mouseSlap = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; mouseSlap = false; releaseTouches(); });
 canvas.addEventListener('mousedown', e => {
-  if (!inGame) return;
+  if (!inGame || TOUCH_ON) return;
   initAudio();
   if (document.pointerLockElement !== canvas) { requestLock(); return; }
   if (e.button === 0) mouseSlap = true;
@@ -1593,15 +1671,106 @@ addEventListener('mousemove', e => {
 });
 $('#lock').addEventListener('click', () => { initAudio(); requestLock(); });
 
+/* ---------- touch controls ---------- */
+let TOUCH_ON = false, touchSlap = false;
+const joy = { id: null, ox: 0, oy: 0, x: 0, y: 0 };
+const looks = new Map();             // pointerId -> last {x, y} for camera drags
+const JR = 56;                       // joystick radius (px)
+const tpad = $('#tpad'), jbase = $('#jbase'), jknob = $('#jknob');
+function setTouchMode(on) {
+  if (on === TOUCH_ON) return;
+  TOUCH_ON = on; document.body.classList.toggle('touch', on);
+  if (on && document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
+  if (!on) releaseTouches();
+}
+if (MOBILE) setTouchMode(true);
+// hybrid devices: switch modes depending on what the player actually touches with
+addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch') setTouchMode(true);
+  else if (e.pointerType === 'mouse' && !MOBILE) setTouchMode(false);
+}, true);
+function buzz(ms) { try { if (TOUCH_ON && navigator.vibrate) navigator.vibrate(ms); } catch (e) { } }
+function releaseTouches() {
+  joy.id = null; joy.x = joy.y = 0; jbase.classList.remove('on'); jbase.style.left = jbase.style.top = ''; jknob.style.transform = '';
+  looks.clear(); touchSlap = false;
+  document.querySelectorAll('.tb.down').forEach(b => b.classList.remove('down'));
+}
+function lookDrag(id, x, y) {
+  const l = looks.get(id); if (!l) return;
+  camYaw -= (x - l.x) * 0.0068;
+  camPitch = clamp(camPitch + (y - l.y) * 0.005, -0.35, 1.2);
+  l.x = x; l.y = y;
+}
+tpad.addEventListener('pointerdown', e => {
+  e.preventDefault(); initAudio();
+  try { tpad.setPointerCapture(e.pointerId); } catch (err) { }
+  if (joy.id === null && e.clientX < innerWidth * 0.45) {
+    joy.id = e.pointerId; joy.ox = e.clientX; joy.oy = e.clientY; joy.x = joy.y = 0;
+    jbase.classList.add('on'); jbase.style.left = e.clientX + 'px'; jbase.style.top = e.clientY + 'px';
+  } else looks.set(e.pointerId, { x: e.clientX, y: e.clientY });
+});
+tpad.addEventListener('pointermove', e => {
+  if (e.pointerId !== joy.id) { lookDrag(e.pointerId, e.clientX, e.clientY); return; }
+  let dx = e.clientX - joy.ox, dy = e.clientY - joy.oy;
+  const l = Math.hypot(dx, dy);
+  if (l > JR) {                      // drag the stick base along with the thumb
+    joy.ox += dx * (1 - JR / l); joy.oy += dy * (1 - JR / l);
+    jbase.style.left = joy.ox + 'px'; jbase.style.top = joy.oy + 'px';
+    dx *= JR / l; dy *= JR / l;
+  }
+  joy.x = dx / JR; joy.y = dy / JR;
+  jknob.style.transform = `translate(${dx}px,${dy}px)`;
+});
+function tpadEnd(e) {
+  if (e.pointerId === joy.id) { joy.id = null; joy.x = joy.y = 0; jbase.classList.remove('on'); jbase.style.left = jbase.style.top = ''; jknob.style.transform = ''; }
+  looks.delete(e.pointerId);
+}
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) tpad.addEventListener(ev, tpadEnd);
+function touchButton(sel, down, up) {
+  const el = $(sel);
+  el.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation(); initAudio();
+    try { el.setPointerCapture(e.pointerId); } catch (err) { }
+    el.classList.add('down'); buzz(8);
+    if (inGame && myBody) down(e);
+  });
+  const end = e => { el.classList.remove('down'); if (up) up(e); };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('contextmenu', e => e.preventDefault());
+}
+// slap: hold to charge; dragging the finger while holding also aims the camera
+touchButton('#tSlap', e => { touchSlap = true; looks.set(e.pointerId, { x: e.clientX, y: e.clientY }); }, e => { touchSlap = false; looks.delete(e.pointerId); });
+$('#tSlap').addEventListener('pointermove', e => lookDrag(e.pointerId, e.clientX, e.clientY));
+touchButton('#tJump', () => { myBody.input.jump = true; });
+touchButton('#tDash', () => { myBody.input.dash = true; });
+touchButton('#tHonk', () => { myBody.input.honk = true; });
+touchButton('#tDance', () => toggleDance());
+$('#musBtn').onclick = () => { initAudio(); toggleMusic(); };
+$('#voxBtn').onclick = () => { initAudio(); toggleVoice(); };
+const FS_OK = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+if (!FS_OK) $('#fsBtn').remove();
+function goFullscreen(toggle) {
+  const d = document.documentElement;
+  const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  if (fsEl) { if (toggle) (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+  try {
+    const r = (d.requestFullscreen || d.webkitRequestFullscreen).call(d, { navigationUI: 'hide' });
+    const lock = () => { try { const p = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if (p && p.catch) p.catch(() => { }); } catch (e) { } };
+    if (r && r.then) r.then(lock, () => { }); else lock();
+  } catch (e) { }
+}
+if (FS_OK) $('#fsBtn').onclick = () => goFullscreen(true);
+
 function readLocalInput() {
   const inp = myBody.input;
-  const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
-  const r = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
+  let f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
+  let r = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
+  if (joy.id !== null && Math.hypot(joy.x, joy.y) > 0.22) { f -= joy.y; r += joy.x; }
   const fx = Math.sin(camYaw), fz = Math.cos(camYaw), rx = -Math.cos(camYaw), rz = Math.sin(camYaw);
   let wx = fx * f + rx * r, wz = fz * f + rz * r;
   const l = Math.hypot(wx, wz); if (l > 0) { wx /= l; wz /= l; }
   inp.wx = wx; inp.wz = wz;
-  inp.slapHeld = mouseSlap || !!keys.KeyF;
+  inp.slapHeld = mouseSlap || touchSlap || !!keys.KeyF;
   inp.face = camYaw;
 }
 
@@ -1675,7 +1844,10 @@ function beginGame() {
   if (previewAv) { scene.remove(previewAv.root); previewAv.dispose(); previewAv = null; }
   camPos.copy(camera.position);
   updateScoreboard();
-  requestLock();
+  if (TOUCH_ON) {
+    goFullscreen(false);
+    if (innerHeight > innerWidth) setTimeout(() => toast('📱 Turn your phone sideways for maximum slapping'), 2400);
+  } else requestLock();
   setCenter('SLAP! 🐔', 'knock everyone into the milk', 2.2);
   say('Welcome to honk bonk!');
 }
@@ -1759,7 +1931,9 @@ function updateCamera(dt) {
   if (shakeAmt > 0.001) { camera.position.add(V(rand(-1, 1) * shakeAmt, rand(-1, 1) * shakeAmt, rand(-1, 1) * shakeAmt)); shakeAmt *= Math.exp(-9 * dt); }
   camera.lookAt(lookV);
   fovKick *= Math.exp(-5 * dt);
-  const fov = 70 + fovKick + (myBody.charging ? -myBody.charge * 6 : 0);
+  // in portrait keep a sensible horizontal view by widening the vertical FOV
+  const baseFov = camera.aspect >= 1 ? 70 : clamp(2 * Math.atan(Math.tan(0.66) / camera.aspect) * 180 / Math.PI, 70, 100);
+  const fov = baseFov + fovKick + (myBody.charging ? -myBody.charge * 6 : 0);
   if (Math.abs(camera.fov - fov) > 0.05) { camera.fov = lerp(camera.fov, fov, 1 - Math.exp(-10 * dt)); camera.updateProjectionMatrix(); }
 }
 
